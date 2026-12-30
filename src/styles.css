@@ -429,3 +429,39 @@ details.logcard[open] summary .chev{ transform:rotate(90deg); }
   .print-signatures{ display:flex; justify-content:space-between; gap:24px; margin-top:30px; }
   .print-signatures .sig{ flex:1; border-top:1px solid #000; padding-top:6px; font-size:11px; text-align:center; }
 }
+
+/* ---------- KPI PRO ---------- */
+.kpi-tabs{ display:flex; gap:18px; border-bottom:1px solid var(--border); margin-bottom:20px; overflow-x:auto; }
+.kpi-tabs button{ white-space:nowrap; padding:9px 2px; margin-bottom:-1px; border:none; border-bottom:2px solid transparent; background:none; color:var(--ink-dim); font-size:13.5px; font-weight:600; cursor:pointer; }
+.kpi-tabs button.active{ color:var(--ink); border-bottom-color:var(--accent); }
+.kpi-cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+.kpi-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.kpi-top h3{ font-family:'IBM Plex Sans',sans-serif; text-transform:none; letter-spacing:0; font-size:15px; font-weight:700; }
+.kpi-score{ font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:600; line-height:1; text-align:right; }
+.kpi-row{ display:grid; grid-template-columns:96px 1fr 58px; gap:10px; align-items:center; font-size:12.5px; padding:4px 0; }
+.kpi-bar{ height:7px; border-radius:4px; background:var(--surface-2); overflow:hidden; }
+.kpi-bar i{ display:block; height:100%; border-radius:4px; background:var(--ink-dim); }
+.kpi-row .num{ text-align:right; }
+.kpi-good{ background:var(--good-bg); color:var(--good); }
+.kpi-warn{ background:var(--warn-bg); color:var(--warn); }
+.kpi-bad{ background:var(--bad-bg); color:var(--bad); }
+.kpi-none{ background:var(--surface-2); color:var(--ink-dim); }
+.kpi-bar i.kpi-good{ background:var(--good); } .kpi-bar i.kpi-warn{ background:var(--warn); } .kpi-bar i.kpi-bad{ background:var(--bad); }
+.kpi-crew{ max-height:210px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; }
+.kpi-crew label{ display:flex; align-items:center; gap:10px; margin:0; padding:10px 12px; border-bottom:1px solid var(--border); text-transform:none; letter-spacing:0; font-size:13.5px; color:var(--ink); }
+.kpi-crew label:last-child{ border-bottom:none; }
+.kpi-crew input{ width:18px; height:18px; }
+.kpi-setup input{ width:84px; }
+@media (max-width:840px){ #modal-root input, #modal-root select, #modal-root textarea{ font-size:16px; } }
+@media (max-width:840px){
+  .kpi-tabs{ gap:16px; }
+  .kpi-stack thead{ display:none; }
+  .kpi-stack table, .kpi-stack tbody{ display:block; }
+  .kpi-stack tr{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:13px 14px; border-bottom:1px solid var(--border); }
+  .kpi-stack tr:last-child{ border-bottom:none; }
+  .kpi-stack td{ border:none; padding:0; }
+  .kpi-stack td:empty{ display:none; }
+  .kpi-stack td:has(> .hint:not(:only-child)):not(.num):not(:has(.pill)){ flex:1 1 100%; }
+  .kpi-stack td:last-child:has(button){ margin-left:auto; }
+  .kpi-stack .btn.sm{ padding:10px 14px; }
+}

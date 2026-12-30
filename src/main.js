@@ -16,6 +16,7 @@ import { renderLogs } from './render/logs.js';
 import { renderTeam } from './render/team.js';
 import { renderManpower } from './render/manpower.js';
 import { renderEquipment } from './render/equipment.js';
+import { renderKpi } from './render/kpi.js';
 import { isApprover } from './state.js';
 
 document.getElementById('app').innerHTML = `
@@ -102,6 +103,7 @@ async function renderRoute(route) {
     else if (route.name === 'materials') await renderMaterials();
     else if (route.name === 'pettycash') await renderPettyCash();
     else if (route.name === 'logs') await renderLogs();
+    else if (route.name === 'kpi') await renderKpi(route.params);
     else if (route.name === 'equipment') await renderEquipment();
     else if (route.name === 'team') {
       if (!approver) {

@@ -369,6 +369,60 @@ export async function deleteProgressUpdate(id) {
   return must(await db.from('progress_updates').delete().eq('id', id), 'deleteProgressUpdate');
 }
 
+/* ---------------- KPI PRO ---------------- */
+// Scores are computed in the database (siteops.kpi_* functions, see
+// supabase/kpi_pro.sql) so every screen uses the same formula. Production is
+// written only through the two RPCs, which enforce submit -> verify.
+export async function fetchKpiProjectScores(month) {
+  return must(await db.rpc('kpi_project_scores', { p_month: month }), 'fetchKpiProjectScores');
+}
+export async function fetchKpiWorkerScores(month) {
+  return must(await db.rpc('kpi_worker_scores', { p_month: month }), 'fetchKpiWorkerScores');
+}
+export async function fetchKpiActivities() {
+  return must(await db.from('kpi_activities').select('*').order('name'), 'fetchKpiActivities');
+}
+export async function saveKpiActivity(id, fields) {
+  const q = id ? db.from('kpi_activities').update(fields).eq('id', id) : db.from('kpi_activities').insert(fields);
+  return must(await q.select().single(), 'saveKpiActivity');
+}
+export async function fetchKpiWeights() {
+  return must(await db.from('kpi_weights').select('*').order('scorecard').order('weight', { ascending: false }), 'fetchKpiWeights');
+}
+export async function updateKpiWeight(scorecard, indicator, patch) {
+  return must(
+    await db.from('kpi_weights').update(patch).eq('scorecard', scorecard).eq('indicator', indicator).select().single(),
+    'updateKpiWeight'
+  );
+}
+// Everything in the month, plus anything older still waiting for verification.
+export async function fetchKpiProduction(from, to) {
+  return must(
+    await db
+      .from('kpi_production')
+      .select('*, kpi_production_crew(worker_id)')
+      .or(`and(work_date.gte.${from},work_date.lt.${to}),status.eq.submitted`)
+      .order('work_date', { ascending: false })
+      .order('id', { ascending: false }),
+    'fetchKpiProduction'
+  );
+}
+export async function submitKpiProduction(args) {
+  return must(await db.rpc('kpi_submit_production', args), 'submitKpiProduction');
+}
+export async function decideKpiProduction(args) {
+  return must(await db.rpc('kpi_decide_production', args), 'decideKpiProduction');
+}
+export async function fetchKpiChecks(from, to) {
+  return must(
+    await db.from('kpi_checks').select('*').gte('check_date', from).lt('check_date', to).order('check_date', { ascending: false }),
+    'fetchKpiChecks'
+  );
+}
+export async function createKpiCheck(fields) {
+  return must(await db.from('kpi_checks').insert(fields).select().single(), 'createKpiCheck');
+}
+
 /* ---------------- storage (site photos) ---------------- */
 const PHOTO_BUCKET = 'siteops-photos';
 

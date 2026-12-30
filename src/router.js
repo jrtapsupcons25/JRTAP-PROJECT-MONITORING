@@ -9,6 +9,7 @@ function parseHash() {
     if (rest[2] === 'week' && rest[3]) params.week = rest[3];
     return { name: 'project', params };
   }
+  if (head === 'kpi') return { name: 'kpi', params: { tab: rest[0] || 'overview' } };
   return { name: head, params: {} };
 }
 

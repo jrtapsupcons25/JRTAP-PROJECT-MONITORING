@@ -10,6 +10,7 @@ export const NAV = [
   { id: 'materials', label: 'Material Requests', icon: 'materials' },
   { id: 'pettycash', label: 'Petty Cash', icon: 'cash' },
   { id: 'logs', label: 'Daily Logs', icon: 'logs' },
+  { id: 'kpi', label: 'KPI PRO', icon: 'trend' },
   { id: 'equipment', label: 'Equipment', icon: 'tools' },
   { id: 'manpower', label: 'Manpower', icon: 'team', approverOnly: true },
   { id: 'team', label: 'Team', icon: 'team', approverOnly: true },
