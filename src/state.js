@@ -18,6 +18,11 @@ export function isApprover() {
   return state.profile && (state.profile.role === 'owner' || state.profile.role === 'admin');
 }
 
+// Project budgets are for the Owner's eyes only (not Admin, not Site).
+export function isOwner() {
+  return state.profile?.role === 'owner';
+}
+
 export function currentUserId() {
   return state.session?.user?.id || null;
 }

@@ -1,4 +1,4 @@
-import { state, isApprover, currentUserId, findProject } from '../state.js';
+import { state, isApprover, isOwner, currentUserId, findProject } from '../state.js';
 import { setPageTitle, setTopbarActions } from './shell.js';
 import {
   esc,
@@ -222,7 +222,7 @@ async function paintOverview(el, project) {
       <div class="stat"><div class="v num">${workers.filter((w) => w.active !== false).length}</div><div class="l">Active workers</div></div>
       <div class="stat accent"><div class="v num">${fmtMoney(totals.net)}</div><div class="l">This week's payroll</div></div>
       <div class="stat"><div class="v num">${fmtMoney(materialsCost.total)}</div><div class="l">Materials cost (incoming, all-time)</div></div>
-      <div class="stat"><div class="v num">${project.budget ? fmtMoney(project.budget) : '—'}</div><div class="l">Budget</div></div>
+      ${isOwner() ? `<div class="stat"><div class="v num">${project.budget ? fmtMoney(project.budget) : '—'}</div><div class="l">Budget</div></div>` : ''}
     </div>
     ${
       materialsCost.incomplete > 0
@@ -237,7 +237,7 @@ async function paintOverview(el, project) {
         <div class="row"><span>Site address</span><b>${esc(project.site_address || '—')}</b></div>
         <div class="row"><span>Start date</span><b>${project.start_date ? fmtDate(project.start_date) : '—'}</b></div>
         <div class="row"><span>Target completion</span><b>${project.target_end_date ? fmtDate(project.target_end_date) : '—'}</b></div>
-        <div class="row"><span>Budget</span><b>${project.budget ? fmtMoney(project.budget) : '—'}</b></div>
+        ${isOwner() ? `<div class="row"><span>Budget</span><b>${project.budget ? fmtMoney(project.budget) : '—'}</b></div>` : ''}
       </div>
       ${project.notes ? `<div class="sub-h" style="margin-top:14px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); font-weight:700;">Notes</div><div>${esc(project.notes)}</div>` : ''}
     </div>

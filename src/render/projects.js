@@ -1,4 +1,4 @@
-import { state, isApprover, currentUserId } from '../state.js';
+import { state, isApprover, isOwner, currentUserId } from '../state.js';
 import { setPageTitle, setTopbarActions } from './shell.js';
 import { esc, fmtDate, pillClass, toast, openModal, closeModal } from '../utils.js';
 import { fetchProjects, createProject, updateProject } from '../data.js';
@@ -63,7 +63,7 @@ export function openProjectModal(project, onSaved) {
                   ${Object.entries(STATUS_LABEL).map(([v, l]) => `<option value="${v}" ${project?.status === v ? 'selected' : ''}>${l}</option>`).join('')}
                 </select>
               </div>
-              <div class="field"><label for="p-budget">Budget (&#8369;)</label><input type="number" id="p-budget" min="0" step="0.01" value="${project?.budget ?? ''}"></div>
+              ${isOwner() ? `<div class="field"><label for="p-budget">Budget (&#8369;)</label><input type="number" id="p-budget" min="0" step="0.01" value="${project?.budget ?? ''}"></div>` : ''}
             </div>
             <div class="field"><label for="p-notes">Notes</label><textarea id="p-notes" maxlength="1000">${esc(project?.notes || '')}</textarea></div>
           </div>
@@ -82,9 +82,13 @@ export function openProjectModal(project, onSaved) {
       start_date: document.getElementById('p-start').value || null,
       target_end_date: document.getElementById('p-target').value || null,
       status: document.getElementById('p-status').value,
-      budget: document.getElementById('p-budget').value === '' ? null : Number(document.getElementById('p-budget').value),
       notes: document.getElementById('p-notes').value.trim() || null,
     };
+    // Left out entirely for non-owners, so their save never touches the stored budget.
+    if (isOwner()) {
+      const budget = document.getElementById('p-budget').value;
+      fields.budget = budget === '' ? null : Number(budget);
+    }
     try {
       if (isEdit) {
         const updated = await updateProject(project.id, fields);
